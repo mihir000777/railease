@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-Ticket — RailEase</title>
+  <meta name="description" content="View and print your RailEase train ticket.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚄</text></svg>">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="bookings.html">← My Bookings</a></div>
+    <h2>🎫 E-Ticket</h2>
+    <p>Keep this ticket handy during your journey</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="container" style="max-width:720px">
+    <div id="ticket-container">
+      <!-- Rendered by app.js initTicket() -->
+      <div class="empty-state"><div class="empty-icon">🎫</div><h3>Loading ticket…</h3></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="ui.js"></script>
+<script src="auth.js"></script><script src="booking.js"></script><script src="app.js"></script>
+<script>
+  document.getElementById('nav-placeholder').outerHTML = getNavHTML('bookings');
+  initHamburger();
+</script>
+</body>
+</html>

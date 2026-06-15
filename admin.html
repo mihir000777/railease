@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — RailEase</title>
+  <meta name="description" content="RailEase admin dashboard — bookings, revenue and API health.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚄</text></svg>">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<!-- ── Admin Login Wall (shown if not admin) ──────────────────── -->
+<div id="admin-login-wall" style="display:none; min-height:80vh" class="flex-center">
+  <div class="card" style="max-width:380px;width:100%">
+    <div class="text-center mb-3">
+      <div style="font-size:2rem">🔐</div>
+      <h3>Admin Access Only</h3>
+      <p class="text-sm text-muted">Login with admin credentials to continue</p>
+    </div>
+    <form id="admin-login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label">Admin Email</label>
+        <input id="adm-email" type="email" class="form-control" value="admin@railease.in">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input id="adm-pass" type="password" class="form-control" value="admin123">
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">Login as Admin</button>
+      <p class="text-xs text-muted text-center mt-2">Demo: admin@railease.in / admin123</p>
+    </form>
+  </div>
+</div>
+
+<!-- ── Admin Content ──────────────────────────────────────────── -->
+<div id="admin-content" style="display:none" class="admin-layout">
+
+  <!-- Sidebar -->
+  <aside class="admin-sidebar">
+    <div class="admin-sidebar-title" style="padding:1rem">🚄 RailEase Admin</div>
+    <div class="admin-nav-item active" data-section="overview">📊 Overview</div>
+    <div class="admin-nav-item" data-section="bookings">🎫 Bookings</div>
+    <div class="admin-nav-item" data-section="users">👥 Users</div>
+    <div class="admin-nav-item" data-section="api">🔌 API Health</div>
+    <div style="margin-top:auto;padding:1rem;border-top:1px solid rgba(255,255,255,.1)">
+      <button class="btn btn-ghost-white btn-sm btn-full" onclick="Auth.logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- Main -->
+  <main class="admin-main">
+
+    <!-- ── Overview ──────────────────────────────────────────── -->
+    <div id="admin-overview" class="admin-section">
+      <h2 class="mb-3">Dashboard Overview</h2>
+
+      <!-- Stat cards -->
+      <div class="grid-4 mb-3">
+        <div class="card stat-card">
+          <div class="stat-icon blue">📅</div>
+          <div><div class="stat-value" id="stat-today">—</div><div class="stat-label">Today's Bookings</div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon green">💰</div>
+          <div><div class="stat-value" id="stat-revenue">—</div><div class="stat-label">Total Revenue</div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon orange">👥</div>
+          <div><div class="stat-value" id="stat-users">—</div><div class="stat-label">Registered Users</div></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon red">📡</div>
+          <div>
+            <div class="flex gap-1 align-center">
+              <div class="health-dot ok" id="api-health-dot"></div>
+              <span class="stat-value text-sm" id="api-health-label">Checking…</span>
+            </div>
+            <div class="stat-label">API Status</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Charts -->
+      <div class="grid-2 mb-3">
+        <div class="card chart-card">
+          <div class="card-header"><span class="card-title">📈 Bookings This Week</span></div>
+          <canvas id="chart-bookings"></canvas>
+        </div>
+        <div class="card chart-card">
+          <div class="card-header"><span class="card-title">💰 Revenue by Class</span></div>
+          <canvas id="chart-revenue"></canvas>
+        </div>
+      </div>
+
+      <div class="card chart-card" style="max-width:480px">
+        <div class="card-header"><span class="card-title">🗺️ Popular Routes</span></div>
+        <canvas id="chart-routes"></canvas>
+      </div>
+    </div>
+
+    <!-- ── Bookings Table ─────────────────────────────────────── -->
+    <div id="admin-bookings" class="admin-section" style="display:none">
+      <div class="flex-between mb-3">
+        <h2>All Bookings</h2>
+        <input class="form-control" style="max-width:220px" placeholder="Search PNR…"
+          oninput="document.querySelectorAll('#admin-bookings-tbody tr').forEach(r=>{r.style.display=r.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'})">
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <table class="schedule-table" style="font-size:.82rem;min-width:520px">
+          <thead>
+            <tr><th>PNR</th><th>Train</th><th>Route</th><th>Date</th><th>Class</th><th>Fare</th><th>Status</th></tr>
+          </thead>
+          <tbody id="admin-bookings-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── Users ─────────────────────────────────────────────── -->
+    <div id="admin-users" class="admin-section" style="display:none">
+      <h2 class="mb-3">Registered Users</h2>
+      <div class="card" style="overflow-x:auto">
+        <table class="schedule-table" style="min-width:420px">
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Bookings</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Demo User</td><td>user@railease.in</td><td>9876543210</td><td>Jun 2025</td><td>2</td></tr>
+            <tr><td>2</td><td>Nandi R</td><td>nandi@bmsit.in</td><td>9845012345</td><td>Jun 2025</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── API Health ─────────────────────────────────────────── -->
+    <div id="admin-api" class="admin-section" style="display:none">
+      <h2 class="mb-3">API Health Monitor</h2>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <span class="card-title">indianrailapi.com</span>
+            <div class="api-health"><div class="health-dot ok" id="api-health-dot2"></div><span id="api-health-label2">Online</span></div>
+          </div>
+          <div class="text-sm">
+            <div class="fare-row"><span>Base URL</span><span class="text-muted" style="font-size:.75rem">${CONFIG.RAIL_API_BASE}</span></div>
+            <div class="fare-row"><span>API Key</span><span id="key-status" class="badge badge-yellow">Not Set</span></div>
+            <div class="fare-row"><span>CORS Proxy</span><span class="text-muted text-xs">allorigins.win</span></div>
+          </div>
+          <button class="btn btn-ghost btn-sm mt-2" onclick="checkAPIHealth();document.getElementById('api-health-dot2').className='health-dot ok'">🔄 Re-check</button>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Supabase DB</span></div>
+          <div class="text-sm">
+            <div class="fare-row"><span>URL</span><span class="badge badge-${CONFIG.SUPABASE_URL==='YOUR_SUPABASE_URL'?'red':'green'}">${CONFIG.SUPABASE_URL==='YOUR_SUPABASE_URL'?'Not Set':'Configured'}</span></div>
+            <div class="fare-row"><span>Anon Key</span><span class="badge badge-${CONFIG.SUPABASE_KEY==='YOUR_SUPABASE_ANON_KEY'?'red':'green'}">${CONFIG.SUPABASE_KEY==='YOUR_SUPABASE_ANON_KEY'?'Not Set':'Configured'}</span></div>
+          </div>
+          <a href="supabase-schema.sql" class="btn btn-ghost btn-sm mt-2">📥 View Schema SQL</a>
+        </div>
+      </div>
+
+      <div class="card mt-2">
+        <div class="card-header"><span class="card-title">Endpoint Tests</span></div>
+        <div class="grid-2">
+          ${['TrainBetweenStation','livetrainstatus','TrainFare','PNRStatus','trainroute','livestation'].map(ep=>
+            `<div class="flex-between" style="padding:.4rem 0;border-bottom:1px solid var(--border)">
+              <span class="text-sm fw-600">${ep}</span>
+              <span class="badge badge-grey">Not tested</span>
+            </div>`
+          ).join('')}
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="ui.js"></script>
+<script src="auth.js"></script><script src="booking.js"></script><script src="app.js"></script>
+<script>
+  document.getElementById('nav-placeholder').outerHTML = getNavHTML('');
+  initHamburger();
+
+  // Set API key status badge
+  const keyEl = document.getElementById('key-status');
+  if (keyEl) {
+    if (CONFIG.RAIL_API_KEY !== 'YOUR_API_KEY_HERE') {
+      keyEl.className = 'badge badge-green';
+      keyEl.textContent = 'Configured';
+    } else {
+      keyEl.textContent = 'Not Set';
+    }
+  }
+</script>
+</body>
+</html>

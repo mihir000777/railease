@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Seats — RailEase</title>
+  <meta name="description" content="Choose your berths from an interactive coach layout.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚄</text></svg>">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="search.html">Search</a> › Select Seats</div>
+    <h2>💺 Select Your Seats</h2>
+    <p id="seats-header">Choose berths from the coach layout below</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="container">
+    <!-- Steps -->
+    <div class="flex gap-2 mb-3 text-sm fw-600" style="overflow-x:auto">
+      <span style="color:var(--text-3)">1. Search</span>
+      <span style="color:var(--text-3)">›</span>
+      <span style="color:var(--primary)">2. Seats</span>
+      <span style="color:var(--text-3)">›</span>
+      <span style="color:var(--text-3)">3. Passengers</span>
+      <span style="color:var(--text-3)">›</span>
+      <span style="color:var(--text-3)">4. Payment</span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:1.5rem;align-items:start">
+      <!-- Seat map -->
+      <div>
+        <!-- Coach tabs -->
+        <div class="card mb-2">
+          <div class="card-header">
+            <span class="card-title">Select Coach</span>
+            <span class="text-xs text-muted">Swipe to see all coaches →</span>
+          </div>
+          <div id="coach-tabs" class="coach-tabs"></div>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex gap-3 mb-2 flex-wrap seat-legend">
+          <div class="legend-item"><div class="legend-dot available"></div> Available</div>
+          <div class="legend-item"><div class="legend-dot booked"></div> Booked</div>
+          <div class="legend-item"><div class="legend-dot selected"></div> Selected</div>
+          <div class="legend-item"><div class="legend-dot ladies"></div> Ladies</div>
+        </div>
+
+        <!-- Seat grid -->
+        <div class="card" style="padding:.75rem;overflow-x:auto">
+          <div id="seat-container"></div>
+        </div>
+      </div>
+
+      <!-- Fare sidebar -->
+      <div class="fare-sidebar">
+        <div class="card">
+          <div class="card-header"><span class="card-title">Fare Summary</span></div>
+          <div id="fare-summary">
+            <p class="text-sm text-muted">Select seats to see fare.</p>
+          </div>
+          <div class="mt-2">
+            <button id="proceed-passengers" class="btn btn-accent btn-full" disabled>
+              Select Seats to Continue
+            </button>
+          </div>
+        </div>
+
+        <div class="card mt-2">
+          <div class="card-title mb-1 text-sm">Berth Guide</div>
+          <div class="text-xs text-muted" style="line-height:1.8">
+            <b>LB</b> — Lower Berth<br>
+            <b>MB</b> — Middle Berth<br>
+            <b>UB</b> — Upper Berth<br>
+            <b>SL</b> — Side Lower<br>
+            <b>SU</b> — Side Upper
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @media (max-width:768px) {
+    .container > div[style*="grid"] { display:block !important; }
+    .fare-sidebar { position:fixed; bottom:var(--bottom-h); left:0; right:0;
+      padding:.75rem 1rem; background:#fff; box-shadow:0 -4px 16px rgba(0,0,0,.12);
+      z-index:700; display:flex; align-items:center; gap:1rem; }
+    .fare-sidebar .card { display:contents; }
+    #fare-summary { flex:1; font-size:.82rem; }
+    .fare-sidebar .card.mt-2 { display:none; }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="ui.js"></script>
+<script src="auth.js"></script><script src="booking.js"></script><script src="app.js"></script>
+<script>
+  document.getElementById('nav-placeholder').outerHTML = getNavHTML('search');
+  initHamburger();
+</script>
+</body>
+</html>

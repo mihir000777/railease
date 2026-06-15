@@ -1,0 +1,16 @@
+{
+  "name": "railease",
+  "version": "1.0.0",
+  "description": "Indian Railway Reservation System — BCS456F Java Project, BMSIT&M Bengaluru",
+  "keywords": ["indian-railways", "train-booking", "java-project", "bmsit"],
+  "author": "Nandi R — 1BY24CB025",
+  "license": "MIT",
+  "scripts": {
+    "start": "python -m http.server 5500",
+    "dev":   "python -m http.server 5500",
+    "deploy": "vercel --prod"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

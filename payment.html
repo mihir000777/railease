@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment — RailEase</title>
+  <meta name="description" content="Secure payment for your train ticket booking.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚄</text></svg>">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="passenger.html">← Passenger Details</a></div>
+    <h2>💳 Payment</h2>
+    <p>Choose a payment method and complete your booking</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="container" style="max-width:900px">
+    <!-- Steps -->
+    <div class="flex gap-2 mb-3 text-sm fw-600" style="overflow-x:auto">
+      <span style="color:var(--text-3)">1. Search</span> <span style="color:var(--text-3)">›</span>
+      <span style="color:var(--text-3)">2. Seats</span>  <span style="color:var(--text-3)">›</span>
+      <span style="color:var(--text-3)">3. Passengers</span> <span style="color:var(--text-3)">›</span>
+      <span style="color:var(--primary)">4. Payment</span>
+    </div>
+
+    <!-- Payment form section -->
+    <div id="payment-form-section">
+      <div class="payment-layout">
+        <div>
+          <!-- Payment methods -->
+          <div class="card mb-2">
+            <div class="card-header"><span class="card-title">Select Payment Method</span></div>
+            <div class="payment-options">
+              <div class="payment-option selected" data-method="UPI">
+                <span class="po-icon">📱</span>
+                <div><div class="po-label">UPI</div><div class="po-sub">PhonePe · GPay · Paytm</div></div>
+              </div>
+              <div class="payment-option" data-method="CARD">
+                <span class="po-icon">💳</span>
+                <div><div class="po-label">Debit / Credit Card</div><div class="po-sub">Visa · Mastercard · RuPay</div></div>
+              </div>
+              <div class="payment-option" data-method="NETBANKING">
+                <span class="po-icon">🏦</span>
+                <div><div class="po-label">Net Banking</div><div class="po-sub">All major banks</div></div>
+              </div>
+              <div class="payment-option" data-method="WALLET">
+                <span class="po-icon">👛</span>
+                <div><div class="po-label">Wallets</div><div class="po-sub">Paytm · Mobikwik</div></div>
+              </div>
+            </div>
+
+            <!-- UPI form -->
+            <div id="upi-form">
+              <div class="form-group">
+                <label class="form-label">UPI ID</label>
+                <input class="form-control" placeholder="yourname@upi" value="demo@upi">
+              </div>
+              <div style="text-align:center;padding:.5rem">
+                <div style="display:inline-block;padding:.75rem;border:1.5px solid var(--border);border-radius:8px">
+                  <div style="font-size:3rem;line-height:1">▪▪▪<br>▪░▪<br>▪▪▪</div>
+                  <div class="text-xs text-muted mt-1">Scan QR to pay</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Card form (hidden by default) -->
+            <div id="card-form" style="display:none">
+              <div class="form-group">
+                <label class="form-label">Card Number</label>
+                <input class="form-control" placeholder="•••• •••• •••• ••••" maxlength="19">
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Expiry</label><input class="form-control" placeholder="MM/YY"></div>
+                <div class="form-group"><label class="form-label">CVV</label><input class="form-control" placeholder="•••" maxlength="4" type="password"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Name on Card</label>
+                <input class="form-control" placeholder="As printed on card">
+              </div>
+            </div>
+
+            <!-- Net banking (hidden) -->
+            <div id="netbanking-form" style="display:none">
+              <div class="form-group">
+                <label class="form-label">Select Bank</label>
+                <select class="form-control">
+                  <option>State Bank of India</option><option>HDFC Bank</option>
+                  <option>ICICI Bank</option><option>Axis Bank</option>
+                  <option>Kotak Mahindra</option><option>Bank of Baroda</option>
+                  <option>Punjab National Bank</option><option>Canara Bank</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Wallet (hidden) -->
+            <div id="wallet-form" style="display:none">
+              <div class="flex gap-2 flex-wrap">
+                <button class="btn btn-ghost">Paytm</button>
+                <button class="btn btn-ghost">PhonePe</button>
+                <button class="btn btn-ghost">Mobikwik</button>
+                <button class="btn btn-ghost">Freecharge</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Promo code -->
+          <div class="card mb-2">
+            <div class="card-header"><span class="card-title">🏷️ Promo Code</span></div>
+            <div class="promo-row">
+              <input id="promo-code" class="form-control" placeholder="Enter promo code (try RAIL10 or FIRST)">
+              <button id="apply-promo" class="btn btn-ghost">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fare summary -->
+        <div class="payment-sidebar">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Order Summary</span></div>
+            <div id="payment-fare"></div>
+            <div class="mt-3">
+              <button id="pay-now-btn" class="btn btn-accent btn-lg btn-full">Pay Now</button>
+            </div>
+            <p class="text-xs text-muted text-center mt-2">🔒 256-bit SSL secured. Your payment info is never stored.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Screen (hidden initially) -->
+    <div id="payment-success" style="display:none">
+      <div class="success-screen">
+        <div class="success-icon">🎉</div>
+        <h2>Booking Confirmed!</h2>
+        <p>Your train ticket has been booked successfully.</p>
+
+        <div class="pnr-display">
+          <div class="pnr-label">PNR Number</div>
+          <div class="pnr-num" id="success-pnr">—</div>
+        </div>
+
+        <div class="card" style="max-width:360px;margin:1rem auto;text-align:left">
+          <div class="fare-row"><span>Train</span><span id="success-train" class="fw-600">—</span></div>
+          <div class="fare-row"><span>Journey</span><span id="success-route" class="fw-600">—</span></div>
+          <div class="fare-row total"><span>Amount Paid</span><span id="success-total">—</span></div>
+        </div>
+
+        <div class="flex-center gap-2 mt-3">
+          <button id="view-ticket-btn" class="btn btn-primary btn-lg">🎫 View Ticket</button>
+          <a href="bookings.html" class="btn btn-ghost btn-lg">📋 My Bookings</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .payment-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .payment-sidebar {
+    position: sticky;
+    top: calc(var(--nav-h) + 1rem);
+  }
+  @media (max-width: 768px) {
+    .payment-layout { display: block; }
+    .payment-sidebar { position: static; margin-top: 1rem; }
+  }
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="ui.js"></script>
+<script src="auth.js"></script><script src="booking.js"></script><script src="app.js"></script>
+<script>
+  document.getElementById('nav-placeholder').outerHTML = getNavHTML('search');
+  initHamburger();
+</script>
+</body>
+</html>

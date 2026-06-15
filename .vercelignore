@@ -1,0 +1,21 @@
+# ============================================================
+# RailEase — Vercel Ignored Files
+# Overrides .gitignore for deployment so config.js is uploaded
+# ============================================================
+
+# Exclude source control and local CLI folders
+.git/
+.github/
+.vscode/
+.idea/
+
+# Exclude node dependencies and cache
+node_modules/
+.vercel/
+package-lock.json
+
+# Exclude development scripts & templates
+config.example.js
+generate_pdf.py
+
+# DO NOT include config.js here, so it gets uploaded to Vercel

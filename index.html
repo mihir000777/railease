@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RailEase — Book Indian Railway Tickets Online</title>
+  <meta name="description"
+    content="RailEase — Search, book and track Indian Railway trains in real time. Live PNR status, train schedules and seat availability.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚄</text></svg>">
+</head>
+
+<body>
+
+  <!-- ── Nav (injected by app.js; fallback below) ─────────────── -->
+  <div id="nav-placeholder"></div>
+
+  <!-- ── Hero Section ─────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container hero-content">
+      <!-- Eyebrow badge -->
+      <div class="hero-eyebrow">
+        <span>🟢</span> Powered by Live Indian Railways Data
+      </div>
+
+      <h1>Travel Smarter<br>with <span style="color:var(--accent)">RailEase</span></h1>
+      <p>Search trains, check live status, book tickets — all in one place.</p>
+
+      <!-- Quick links -->
+      <div class="quick-links">
+        <a href="pnr.html" class="quick-link"><span class="ql-icon">🎫</span>PNR Status</a>
+        <a href="live-status.html" class="quick-link"><span class="ql-icon">📡</span>Live Train</a>
+        <a href="schedule.html" class="quick-link"><span class="ql-icon">📅</span>Schedule</a>
+        <a href="bookings.html" class="quick-link"><span class="ql-icon">📋</span>My Bookings</a>
+      </div>
+
+      <!-- Search Card -->
+      <div class="search-card">
+        <form id="search-form" novalidate>
+          <div class="search-grid">
+            <!-- From -->
+            <div class="form-group" style="margin:0">
+              <label class="card-label">From Station</label>
+              <div class="input-group">
+                <span class="input-icon">🚉</span>
+                <input id="from-station" class="form-control" placeholder="e.g. NDLS, SBC, HWH" autocomplete="off"
+                  required style="text-transform:uppercase">
+              </div>
+            </div>
+
+            <!-- Swap -->
+            <div style="display:flex;align-items:flex-end;padding-bottom:.1rem">
+              <button type="button" id="swap-btn" class="swap-btn" title="Swap stations">⇄</button>
+            </div>
+
+            <!-- To -->
+            <div class="form-group" style="margin:0">
+              <label class="card-label">To Station</label>
+              <div class="input-group">
+                <span class="input-icon">📍</span>
+                <input id="to-station" class="form-control" placeholder="e.g. SBC, MMCT, MAS" autocomplete="off"
+                  required style="text-transform:uppercase">
+              </div>
+            </div>
+
+            <!-- Date -->
+            <div class="form-group date-field" style="margin:0">
+              <label class="card-label">Date of Journey</label>
+              <input id="journey-date" type="date" class="form-control" required>
+            </div>
+
+            <!-- Class -->
+            <div class="form-group class-field" style="margin:0">
+              <label class="card-label">Class</label>
+              <select id="travel-class" class="form-control">
+                <option value="SL">Sleeper (SL)</option>
+                <option value="3A">AC 3-Tier (3A)</option>
+                <option value="2A">AC 2-Tier (2A)</option>
+                <option value="1A">AC First (1A)</option>
+                <option value="CC">Chair Car (CC)</option>
+                <option value="2S">2nd Sitting (2S)</option>
+              </select>
+            </div>
+
+            <!-- Quota -->
+            <div class="form-group quota-field" style="margin:0">
+              <label class="card-label">Quota</label>
+              <select id="travel-quota" class="form-control">
+                <option value="GN">General (GN)</option>
+                <option value="TQ">Tatkal (TQ)</option>
+                <option value="LD">Ladies (LD)</option>
+                <option value="PT">Premium Tatkal</option>
+              </select>
+            </div>
+
+            <!-- Submit -->
+            <div class="search-submit" style="grid-column:1/-1">
+              <button type="submit" class="btn btn-accent btn-lg btn-full">
+                🔍 Search Trains
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Animated train -->
+    <div class="train-track">
+      <div class="track-line"></div>
+      <div class="track-ties"></div>
+      <div class="animated-train">🚂</div>
+    </div>
+  </section>
+
+  <!-- ── Popular Routes ────────────────────────────────────────── -->
+  <section style="background:var(--primary); padding:1rem 0">
+    <div class="container">
+      <p class="text-sm fw-600" style="color:rgba(255,255,255,.6);margin-bottom:.5rem">Popular Routes</p>
+      <div id="popular-routes" style="display:flex;flex-wrap:wrap;gap:.5rem"></div>
+    </div>
+  </section>
+
+  <!-- ── Why RailEase ──────────────────────────────────────────── -->
+  <section class="page-body">
+    <div class="container">
+      <div class="text-center mb-3">
+        <div class="section-label">Why RailEase?</div>
+        <h2 class="section-title">Everything you need for rail travel</h2>
+      </div>
+      <div class="grid-4">
+        <div class="card text-center" style="padding:1.5rem 1rem">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">📡</div>
+          <h4>Live Data</h4>
+          <p class="text-sm">Real-time train status from Indian Railways API</p>
+        </div>
+        <div class="card text-center" style="padding:1.5rem 1rem">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">🎫</div>
+          <h4>Easy Booking</h4>
+          <p class="text-sm">Book tickets in minutes with visual seat selection</p>
+        </div>
+        <div class="card text-center" style="padding:1.5rem 1rem">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">💰</div>
+          <h4>Real Fares</h4>
+          <p class="text-sm">Actual IRCTC fares fetched directly from the API</p>
+        </div>
+        <div class="card text-center" style="padding:1.5rem 1rem">
+          <div style="font-size:2.5rem;margin-bottom:.75rem">📱</div>
+          <h4>Mobile Ready</h4>
+          <p class="text-sm">Fully responsive — works beautifully on any screen</p>
+        </div>
+      </div>
+
+      <!-- College info -->
+      <div class="card mt-3"
+        style="background:linear-gradient(135deg,var(--primary),var(--primary-lt));color:#fff;text-align:center;padding:1.5rem">
+        <div style="font-size:.78rem;opacity:.75;margin-bottom:.25rem">Academic Project By Jayanth M</div>
+        <h3 style="color:#fff;margin-bottom:.25rem">BCS456F — Introduction to Java</h3>
+        <p style="color:rgba(255,255,255,.8);font-size:.88rem">BMS Institute of Technology & Management,
+          Bengaluru<br>Built with HTML5 · CSS3 · Vanilla JS · Spring Boot · Supabase</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Scripts ───────────────────────────────────────────────── -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="ui.js"></script>
+  <script src="auth.js"></script>
+  <script src="booking.js"></script>
+  <script src="app.js"></script>
+  <script>
+    // Inject nav
+    document.getElementById('nav-placeholder').outerHTML = getNavHTML('home');
+    initHamburger();
+  </script>
+</body>
+
+</html>

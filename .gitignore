@@ -1,0 +1,38 @@
+# ============================================================
+# RailEase — .gitignore
+# BCS456F | Introduction to Java | BMSIT&M Bengaluru
+# ============================================================
+
+# ── Secret config (NEVER commit real API keys) ───────────────
+config.js
+
+# ── Vercel ───────────────────────────────────────────────────
+.vercel/
+
+# ── Node / npm ───────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-error.log
+.pnpm-debug.log*
+
+# ── OS files ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE / Editor ─────────────────────────────────────────────
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Temp / Build ─────────────────────────────────────────────
+dist/
+.tmp/
+*.tmp
+
+.vercel

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register — RailEase</title>
+  <meta name="description" content="Sign in or create your RailEase account to book and manage train tickets.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚄</text></svg>">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="auth-wrap">
+  <div class="auth-card">
+    <!-- Logo -->
+    <div class="text-center mb-3">
+      <div style="font-size:2.5rem">🚄</div>
+      <h2>Rail<span style="color:var(--accent)">Ease</span></h2>
+      <p class="text-sm text-muted">Your Indian Railways travel companion</p>
+    </div>
+
+    <!-- Toggle -->
+    <div class="auth-toggle">
+      <button class="auth-toggle-btn active" data-mode="login">Login</button>
+      <button class="auth-toggle-btn" data-mode="register">Create Account</button>
+    </div>
+
+    <!-- Login Form -->
+    <div class="card" id="login-form">
+      <form novalidate>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <div class="input-group">
+            <span class="input-icon">📧</span>
+            <input id="login-email" type="email" class="form-control" placeholder="you@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <span class="input-icon">🔒</span>
+            <input id="login-password" type="password" class="form-control" placeholder="Min. 8 characters" required>
+          </div>
+        </div>
+        <div class="flex-between mb-2">
+          <label class="flex gap-1 align-center text-sm" style="cursor:pointer">
+            <input type="checkbox"> Remember me
+          </label>
+          <a href="#" class="text-sm text-primary">Forgot password?</a>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full btn-lg">Login →</button>
+        <div class="auth-divider"><span>or try demo</span></div>
+        <div class="flex gap-2">
+          <button type="button" class="btn btn-ghost btn-full btn-sm" onclick="document.getElementById('login-email').value='user@railease.in';document.getElementById('login-password').value='password123'">Demo User</button>
+          <button type="button" class="btn btn-ghost btn-full btn-sm" onclick="document.getElementById('login-email').value='admin@railease.in';document.getElementById('login-password').value='admin123'">Demo Admin</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Register Form -->
+    <div class="card" id="register-form" style="display:none">
+      <form novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Full Name *</label>
+            <input id="reg-name" class="form-control" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Date of Birth</label>
+            <input id="reg-dob" type="date" class="form-control">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <div class="input-group">
+            <span class="input-icon">📧</span>
+            <input id="reg-email" type="email" class="form-control" placeholder="you@email.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Mobile Number *</label>
+          <div class="input-group">
+            <span class="input-icon">📱</span>
+            <input id="reg-phone" type="tel" class="form-control" placeholder="10-digit number" maxlength="10" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Password *</label>
+            <input id="reg-password" type="password" class="form-control" placeholder="Min. 8 chars" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password *</label>
+            <input id="reg-confirm" type="password" class="form-control" placeholder="Repeat password" required>
+          </div>
+        </div>
+        <div class="flex gap-1 align-center mb-2 text-sm">
+          <input type="checkbox" id="agree-terms" required style="width:16px;height:16px">
+          <label for="agree-terms">I agree to the <a href="#" class="text-primary">Terms & Conditions</a></label>
+        </div>
+        <button type="submit" class="btn btn-accent btn-full btn-lg">Create Account →</button>
+      </form>
+    </div>
+
+    <p class="text-xs text-muted text-center mt-2">
+      BCS456F — Introduction to Java · BMSIT&M Bengaluru
+    </p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="ui.js"></script>
+<script src="auth.js"></script><script src="booking.js"></script><script src="app.js"></script>
+<script>
+  document.getElementById('nav-placeholder').outerHTML = getNavHTML('');
+  initHamburger();
+</script>
+</body>
+</html>

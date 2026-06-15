@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train Search Results — RailEase</title>
+  <meta name="description" content="Search results for trains between stations on Indian Railways.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚄</text></svg>">
+</head>
+<body>
+
+<div id="nav-placeholder"></div>
+
+<!-- ── Inline Search Bar ──────────────────────────────────────── -->
+<div style="background:var(--primary);padding:1rem 0">
+  <div class="container">
+    <form id="search-form-inline" novalidate>
+      <div class="search-grid">
+        <div style="position:relative">
+          <span class="input-icon" style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:#fff;opacity:.6;z-index:1">🚉</span>
+          <input id="s-from" class="form-control" placeholder="From" style="padding-left:2.4rem;text-transform:uppercase">
+        </div>
+        <button type="button" id="s-swap" class="swap-btn">⇄</button>
+        <div style="position:relative">
+          <span class="input-icon" style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:#fff;opacity:.6;z-index:1">📍</span>
+          <input id="s-to" class="form-control" placeholder="To" style="padding-left:2.4rem;text-transform:uppercase">
+        </div>
+        <input id="s-date"  type="date"   class="form-control">
+        <select id="s-class" class="form-control">
+          <option value="SL">Sleeper</option><option value="3A">AC 3-Tier</option>
+          <option value="2A">AC 2-Tier</option><option value="1A">AC First</option>
+          <option value="CC">Chair Car</option>
+        </select>
+        <select id="s-quota" class="form-control">
+          <option value="GN">General</option><option value="TQ">Tatkal</option>
+          <option value="LD">Ladies</option>
+        </select>
+        <div style="grid-column:1/-1">
+          <button type="submit" class="btn btn-accent btn-full">🔍 Modify Search</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ── Results ───────────────────────────────────────────────── -->
+<div class="page-body">
+  <div class="container">
+    <div class="results-header">
+      <div>
+        <h2 id="search-header">Trains</h2>
+        <div id="search-date-label" class="results-route text-muted"></div>
+      </div>
+      <div id="results-count" class="badge badge-blue"></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters-bar">
+      <span class="text-sm fw-600 text-muted">Sort:</span>
+      <button class="filter-chip active" data-sort="dep">Departure ↑</button>
+      <button class="filter-chip" data-sort="arr">Arrival ↑</button>
+      <button class="filter-chip" data-sort="dur">Duration ↑</button>
+    </div>
+
+    <!-- Train cards -->
+    <div id="results-container">
+      <!-- Populated by app.js -->
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="ui.js"></script>
+<script src="auth.js"></script><script src="booking.js"></script><script src="app.js"></script>
+<script>
+  document.getElementById('nav-placeholder').outerHTML = getNavHTML('search');
+  initHamburger();
+</script>
+</body>
+</html>

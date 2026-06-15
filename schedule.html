@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train Schedule — RailEase</title>
+  <meta name="description" content="View complete route and schedule for any Indian Railways train.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚄</text></svg>">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<div class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> › Train Schedule</div>
+    <h2>📅 Train Schedule</h2>
+    <p>Complete route, timings and platform numbers for any train</p>
+  </div>
+</div>
+
+<div class="page-body">
+  <div class="container">
+    <div class="card mb-3" style="max-width:480px">
+      <form id="sch-form" novalidate>
+        <div class="form-group">
+          <label class="form-label">Train Number *</label>
+          <div class="input-group">
+            <span class="input-icon">🚂</span>
+            <input id="sch-train" class="form-control" placeholder="e.g. 12628" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">📅 Get Schedule</button>
+      </form>
+    </div>
+
+    <div id="schedule-results">
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>Enter a train number</h3>
+        <p>See the complete route with arrival/departure times for all stations.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="api.js"></script><script src="ui.js"></script>
+<script src="auth.js"></script><script src="booking.js"></script><script src="app.js"></script>
+<script>
+  document.getElementById('nav-placeholder').outerHTML = getNavHTML('');
+  initHamburger();
+</script>
+</body>
+</html>
